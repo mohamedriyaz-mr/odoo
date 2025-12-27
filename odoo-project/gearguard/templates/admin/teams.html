@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Admin - Teams</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+  </head>
+  <body>
+    <div class="navbar glass-nav">
+      <div>
+        <a class="nav-item" href="/admin/dashboard">Dashboard</a>
+        <a class="nav-item" href="/admin/equipment">Equipment</a>
+        <a class="nav-item active" href="/admin/teams">Teams</a>
+        <a class="nav-item" href="/admin/requests">Requests</a>
+      </div>
+      <a class="nav-item logout" href="/logout">Logout</a>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h1>Teams</h1>
+
+        <form method="post" class="team-form">
+          <input name="name" placeholder="Enter team name" required>
+          <button class="btn" type="submit">Create Team</button>
+        </form>
+
+        <ul class="team-list">
+          {% for t in teams %}
+            <li class="team-item">
+              <span class="team-name">{{ t.name }}</span>
+              <span class="badge">ID: {{ t.id }}</span>
+            </li>
+          {% endfor %}
+          {% if teams|length == 0 %}
+            <li class="team-item"><span class="team-name">No teams yet</span></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

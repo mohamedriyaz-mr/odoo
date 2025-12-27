@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teams | Admin Panel</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--card);
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--muted);
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .navbar a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .card h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Form */
+        .team-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .team-form input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .team-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .team-form button {
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .team-form button:hover {
+            background: #1e4fd8;
+        }
+
+        /* Team List */
+        .team-list {
+            list-style: none;
+        }
+
+        .team-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+
+        .team-name {
+            font-weight: 500;
+        }
+
+        .badge {
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Footer spacing */
+        @media (max-width: 600px) {
+            .team-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div>
+            <a href="#">Dashboard</a>
+            <a href="#">Equipment</a>
+            <a href="#" class="active">Teams</a>
+            <a href="#">Requests</a>
+        </div>
+        <a href="#" style="color:#dc2626;font-weight:600;">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <h1>Teams</h1>
+
+            <!-- Create Team -->
+            <form class="team-form">
+                <input type="text" placeholder="Enter team name" required>
+                <button type="submit">Create Team</button>
+            </form>
+
+            <!-- Team List -->
+            <ul class="team-list">
+                <li class="team-item">
+                    <span class="team-name">Mechanics</span>
+                    <span class="badge">ID: 1</span>
+                </li>
+                <li class="team-item">
+                    <span class="team-name">Electrical</span>
+                    <span class="badge">ID: 2</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
